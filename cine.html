@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cine VIP</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container{
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 1.2fr 0.9fr;
+            gap: 10px;
+        }
+
+        /* PANEL IZQUIERDO (datos) */
+        .panel-izq{
+            background: #fff;
+            border: 3px solid #000;
+            padding: 10px;
+        }
+
+        .panel-izq h4{
+            margin: 0 0 5px;
+        }
+
+        .cartelera-item{
+            display: grid;
+            grid-template-columns: 60px auto;
+            border: 2px solid #000;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .cartelera-item.activa{
+            outline: 3px solid #00b050;
+        }
+
+        .cartelera-img{
+            background: #444;
+        }
+
+        .cartelera-info{
+            padding: 5px;
+            font-size: 11px;
+        }
+
+        .cartelera-info b{
+            font-size: 12px;
+        }
+
+        .campo{
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .campo label{
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .campo input{
+            width: 100%;
+            padding: 7px;
+            border: 1px solid #ccc;
+            background: #e5e5e5;
+            font-size: 13px;
+        }
+
+        .btn-guardar{
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            background: #00b050;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* PANEL CENTRAL (asientos) */
+        .panel-centro{
+            background: #fff;
+            border: 3px solid #000;
+            text-align: center;
+            padding: 10px 20px 20px;
+        }
+
+        .panel-centro h3{
+            margin: 5px 0 10px;
+            letter-spacing: 1px;
+        }
+
+        .pantalla-img{
+            height: 80px;
+            background: #222;
+            margin: 0 auto 10px;
+        }
+
+        .funcion-title{
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .asientos-grid{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            justify-items: center;
+            margin-top: 10px;
+        }
+
+        .asiento{
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .disponible{ background:#00b050; }
+        .ocupado{ background:#c00000; cursor:not-allowed; }
+        .seleccionado{ background:#ffc000; color:#000; }
+
+        .leyenda{
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .leyenda-item{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cuadro-leyenda{
+            width: 15px;
+            height: 15px;
+        }
+
+        .cuadro-seleccionado{ background:#ffc000; }
+        .cuadro-disponible{ background:#00b050; }
+        .cuadro-ocupado{ background:#c00000; }
+
+        /* PANEL DERECHO (texto + ejemplo alerta) */
+        .panel-der{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .panel-der-texto{
+            padding: 10px;
+        }
+
+        .alert-datos{
+            background:#d9d9d9;
+            padding:15px;
+            border:1px solid #999;
+        }
+
+        .alert-datos p{
+            margin:0 0 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PANEL IZQUIERDO -->
+    <div class="panel-izq">
+        <h4>Cartelera Sala VIP</h4>
+
+        <div class="cartelera-item activa"
+             data-index="0"
+             data-pelicula="El Teléfono Negro 2"
+             data-hora="2:00 PM">
+            <div class="cartelera-img"></div>
+            <div class="cartelera-info">
+                Sala VIP<br>
+                <b>- El Teléfono Negro 2</b><br>
+                2:00 PM
+            </div>
+        </div>
+
+        <div class="cartelera-item"
+             data-index="1"
+             data-pelicula="PAW PATROL: ESPECIAL DE NAVIDAD"
+             data-hora="5:00 PM">
+            <div class="cartelera-img" style="background:#00b0f0"></div>
+            <div class="cartelera-info">
+                Sala VIP<br>
+                <b>- PAW PATROL: ESPECIAL DE NAVIDAD</b><br>
+                5:00 PM
+            </div>
+        </div>
+
+        <div class="cartelera-item"
+             data-index="2"
+             data-pelicula="A pesar de ti"
+             data-hora="8:00 PM">
+            <div class="cartelera-img" style="background:#00b050"></div>
+            <div class="cartelera-info">
+                Sala VIP<br>
+                <b>- A pesar de ti</b><br>
+                8:00 PM
+            </div>
+        </div>
+
+        <div class="campo">
+            <label>Nombre del cliente (opcional)</label>
+            <input type="text" id="nombre">
+        </div>
+
+        <div class="campo">
+            <label>Asiento seleccionado</label>
+            <input type="text" id="asiento" readonly>
+        </div>
+
+        <div class="campo">
+            <label>Precio</label>
+            <input type="number" id="precio" min="0" step="1">
+        </div>
+
+        <button class="btn-guardar" id="btnGuardar">GUARDAR</button>
+    </div>
+
+    <!-- PANEL CENTRAL -->
+    <div class="panel-centro">
+        <h3>PANTALLA</h3>
+        <div class="pantalla-img"></div>
+        <div class="funcion-title" id="funcionTitle">
+            El Teléfono Negro 2<br>2:00 PM
+        </div>
+
+        <div class="asientos-grid" id="asientosGrid">
+            <!-- Se generan con JS -->
+        </div>
+
+        <div class="leyenda">
+            <div class="leyenda-item">
+                <div class="cuadro-leyenda cuadro-seleccionado"></div> Seleccionado
+            </div>
+            <div class="leyenda-item">
+                <div class="cuadro-leyenda cuadro-disponible"></div> Disponible
+            </div>
+            <div class="leyenda-item">
+                <div class="cuadro-leyenda cuadro-ocupado"></div> Ocupado
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="panel-der">
+        <div class="panel-der-texto">
+            Cuando se le da clic a un asiento:<br>
+            mostrar alert con los datos<br>
+            de ese asiento.
+        </div>
+
+        <div class="alert-datos" id="alertDatos">
+            Nombre: <span id="alertNombre">—</span><br>
+            Asiento: <span id="alertAsiento">—</span><br>
+            Función: <span id="alertFuncion">—</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 3 funciones, cada una con 16 asientos
+    // false = disponible, true = ocupado
+    const totalAsientos = 16;
+    const funciones = [
+        { titulo: "El Teléfono Negro 2", hora: "2:00 PM", ocupados: Array(totalAsientos).fill(false) },
+        { titulo: "PAW PATROL: ESPECIAL DE NAVIDAD", hora: "5:00 PM", ocupados: Array(totalAsientos).fill(false) },
+        { titulo: "A pesar de ti", hora: "8:00 PM", ocupados: Array(totalAsientos).fill(false) }
+    ];
+
+    let funcionActual = 0;
+    let asientoSeleccionado = null;
+
+    const asientosGrid   = document.getElementById('asientosGrid');
+    const inputAsiento   = document.getElementById('asiento');
+    const inputNombre    = document.getElementById('nombre');
+    const inputPrecio    = document.getElementById('precio');
+    const alertNombre    = document.getElementById('alertNombre');
+    const alertAsiento   = document.getElementById('alertAsiento');
+    const alertFuncion   = document.getElementById('alertFuncion');
+    const funcionTitle   = document.getElementById('funcionTitle');
+
+    // --- CREAR/REFRESCAR ASIENTOS ---
+    function dibujarAsientos(){
+        asientosGrid.innerHTML = "";
+        asientoSeleccionado = null;
+        inputAsiento.value = "";
+
+        for(let i=1; i<=totalAsientos; i++){
+            const seat = document.createElement('div');
+            seat.classList.add('asiento');
+
+            const ocupado = funciones[funcionActual].ocupados[i-1];
+            if(ocupado){
+                seat.classList.add('ocupado');
+            }else{
+                seat.classList.add('disponible');
+            }
+
+            seat.textContent = i;
+            seat.dataset.numero = i;
+
+            seat.addEventListener('click', function(){
+                if (seat.classList.contains('ocupado')) return; // no se puede
+
+                // limpiar selección previa
+                const anterior = document.querySelector('.asiento.seleccionado');
+                if(anterior && anterior !== seat){
+                    anterior.classList.remove('seleccionado');
+                    anterior.classList.add('disponible');
+                }
+
+                // marcar como seleccionado
+                seat.classList.remove('disponible');
+                seat.classList.add('seleccionado');
+                asientoSeleccionado = parseInt(seat.dataset.numero);
+                inputAsiento.value   = asientoSeleccionado;
+
+                const nombre  = inputNombre.value || "Sin nombre";
+                const precio  = inputPrecio.value || "sin precio";
+                const funcion = `${funciones[funcionActual].titulo} - ${funciones[funcionActual].hora}`;
+
+                alertNombre.textContent  = nombre;
+                alertAsiento.textContent = asientoSeleccionado;
+                alertFuncion.textContent = funcion;
+
+                // Alert con los datos del asiento
+                alert(
+                    "Datos del asiento\n" +
+                    "Nombre: "  + nombre  + "\n" +
+                    "Función: " + funcion + "\n" +
+                    "Asiento: " + asientoSeleccionado + "\n" +
+                    "Precio: "  + precio
+                );
+            });
+
+            asientosGrid.appendChild(seat);
+        }
+    }
+
+    // --- CAMBIO DE FUNCIÓN ---
+    document.querySelectorAll('.cartelera-item').forEach(item=>{
+        item.addEventListener('click',()=>{
+            document.querySelectorAll('.cartelera-item').forEach(i=>i.classList.remove('activa'));
+
+            item.classList.add('activa');
+            funcionActual = parseInt(item.dataset.index);
+
+            funcionTitle.innerHTML =
+                funciones[funcionActual].titulo + "<br>" + funciones[funcionActual].hora;
+
+            dibujarAsientos();
+        });
+    });
+
+    // --- GUARDAR COMPRA ---
+    document.getElementById('btnGuardar').addEventListener('click',()=>{
+        if(asientoSeleccionado === null){
+            alert("Debes seleccionar un asiento disponible.");
+            return;
+        }
+
+        if(inputPrecio.value === ""){
+            alert("Debes capturar el precio del boleto.");
+            return;
+        }
+
+        // marcar como ocupado en esa función
+        funciones[funcionActual].ocupados[asientoSeleccionado - 1] = true;
+
+        alert("Compra registrada.\nAsiento " + asientoSeleccionado +
+              " para " + funciones[funcionActual].titulo);
+
+        dibujarAsientos();
+    });
+
+    // dibujar asientos iniciales
+    dibujarAsientos();
+</script>
+
+</body>
+</html>
